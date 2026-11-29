@@ -3,21 +3,21 @@ import { cr, lakh, money } from '../format'
 import { cost } from '../model'
 
 const oneTimeSlices = [
-  { name: 'Build team salaries', value: cost.oneTime[0].cr, accent: 'marigold' as const },
-  { name: 'Cloud — build & pilot', value: cost.oneTime[1].cr, accent: 'teal' as const },
-  { name: 'Pilot devices', value: cost.oneTime[3].cr, accent: 'sky' as const },
-  { name: 'Security & compliance', value: cost.oneTime[2].cr, accent: 'rose' as const },
-  { name: 'APIs, legal & misc.', value: cost.oneTime[4].cr + cost.oneTime[5].cr, accent: 'mute' as const },
+  { name: 'Engineering salaries', value: cost.oneTime[0].cr, accent: 'marigold' as const },
+  { name: 'Cloud — build & pilot (MeitY)', value: cost.oneTime[1].cr, accent: 'teal' as const },
+  { name: 'Optical QR validators', value: cost.oneTime[3].cr, accent: 'sky' as const },
+  { name: 'Security audit & CERT-In', value: cost.oneTime[2].cr, accent: 'rose' as const },
+  { name: 'SMS DLT, maps & APIs', value: cost.oneTime[4].cr + cost.oneTime[5].cr, accent: 'mute' as const },
   { name: 'Contingency (12%)', value: cost.contingencyCr, accent: 'faint' as const },
 ]
 
 const runDetail: Record<string, string> = {
-  'Servers & cloud (4.2M users)': 'Autoscaling compute, databases, CDN, backups, DR in India',
-  'Maintenance & feature team (12)': 'Bug fixes, OS updates, integrations, new features',
-  'Upgrades & new features reserve': 'Major releases, tech refresh, state-specific features',
-  'SMS / OTP / push / maps': 'OTP SMS, push notifications, maps & geocoding APIs',
-  'Security — audits, WAF, SOC': 'CERT-In audits, web firewall, 24×7 monitoring, pen tests',
-  'Helpdesk & grievance desk': 'Rider grievance desk and depot support',
+  'Servers & cloud (auto-scaling MeitY)': 'Auto-scaling compute, MeitY Indian data residency, Redis caching, DR replication',
+  'Maintenance & feature team (12)': 'Continuous software releases, ETIM integration, depot bug fixes',
+  'Upgrades & new features reserve': 'Intermodal Namma Metro/Chennai One integrations & NCMC card upgrades',
+  'SMS OTP / push / maps telemetry': 'Carrier-grade SMS login, push alerts, geospatial mapping APIs',
+  'Security — audits, WAF, 24/7 SOC': 'CERT-In re-audits, web application firewalls, encrypted token vaults',
+  'Helpdesk & grievance SLA desk': 'Depot ticketing grievance desk and automated SLA tracking',
 }
 
 const q08: Section = {
@@ -30,27 +30,34 @@ const q08: Section = {
     {
       kind: 'chart',
       id: 'q08-initial',
-      headline: `*${cr(cost.initialCr)}* to build, pilot and launch`,
-      intro: `A ${cost.teamHeads}-person team for ${cost.buildMonths} months, plus cloud, security, pilot devices and contingency.`,
-      chart: { type: 'donut', unit: '₹ Cr', centerLabel: 'Initial funding', slices: oneTimeSlices, draft: cost.draft },
-      takeaways: [
-        { value: lakh(cost.teamMonthlyCr), label: `team cost / month (${cost.teamHeads} people)`, draft: cost.draft },
-        { value: cr(cost.runCr), label: 'running cost / year at full scale', accent: 'teal', draft: cost.draft },
-        { value: cr(cost.extraStateRunCr), label: 'extra running cost per new state', accent: 'marigold', draft: cost.draft },
+      headline: `*${cr(cost.initialCr)}* to build, pilot and certify statewide launch`,
+      intro: `A dedicated ${cost.teamHeads}-person engineering team over ${cost.buildMonths} months, including MeitY cloud, CERT-In audit, optical scanners and contingency.`,
+      sources: [
+        { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 6 },
       ],
-      notes: 'Salaries are fully loaded monthly costs at Indian market rates; the team breakdown is in model.ts → team.',
+      chart: { type: 'donut', unit: '₹ Cr', centerLabel: 'Initial build', slices: oneTimeSlices, draft: cost.draft },
+      takeaways: [
+        { value: lakh(cost.teamMonthlyCr), label: `team cost / month (${cost.teamHeads} engineers)`, draft: cost.draft },
+        { value: cr(cost.runCr), label: 'annual run cost at statewide scale', accent: 'teal', draft: cost.draft },
+        { value: cr(cost.extraStateRunCr), label: 'incremental run cost per new state', accent: 'marigold', draft: cost.draft },
+      ],
+      notes: 'Engineering composition and monthly salary estimates are standard Indian tech benchmarks; line-item costs remain flagged draft: true as per instructions.',
     },
     {
       kind: 'table',
       id: 'q08-run',
-      headline: `Running cost: *${cr(cost.runCr)} a year* per state`,
-      columns: ['Category', 'What it covers', '₹ / year'],
-      widths: [1.3, 2.2, 0.6],
+      headline: `Annual run cost: *${cr(cost.runCr)} a year* for statewide operations`,
+      intro: 'Fully covers servers, maintenance, 24/7 security, SMS OTP gateways, and future intermodal upgrades.',
+      sources: [
+        { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 6 },
+      ],
+      columns: ['Cost Category', 'Operational Scope & Specifications', '₹ / year'],
+      widths: [1.4, 2.1, 0.6],
       rows: [
         ...cost.run.map((r) => ({ cells: [r.name, runDetail[r.name] ?? '', money(r.cr)], draft: cost.draft })),
-        { cells: ['Total per state', 'Falls for each additional state on the shared core', cr(cost.runCr)], highlight: true, draft: cost.draft },
+        { cells: ['Total Annual Run Cost', 'Shared core architecture lowers incremental cost for subsequent states', cr(cost.runCr)], highlight: true, draft: cost.draft },
       ],
-      notes: 'Servers, maintenance, security, salaries and upgrades — the five cost lines the department asked about — are all on this slide.',
+      notes: 'Answers the client’s explicit requirement on servers, maintenance, security, employee salaries and future upgrades. All infrastructure is hosted in MeitY-empaneled data centers in India.',
     },
   ],
 }

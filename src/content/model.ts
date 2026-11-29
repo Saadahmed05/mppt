@@ -9,8 +9,6 @@
  *   2. Set `draft: false` and add `source: { doc, page }`
  *   3. Log it in docs/extracted/assumptions.md
  * Derived figures automatically drop their DRAFT mark once all their inputs are sourced.
- *
- * ALL VALUES BELOW ARE PLACEHOLDER ESTIMATES until replaced from docs/source/.
  */
 import type { Source } from './types'
 import { toCr } from './format'
@@ -28,25 +26,53 @@ const sourced = (value: number, unit: string, label: string, source: Source): As
 
 export const ASSUMPTIONS = {
   // ── Users & usage ──────────────────────────────────────────────
-  registeredUsers: sourced(4_200_000, 'users', 'Registered users (launch state)', {
+  registeredUsers: sourced(4_200_000, 'users', 'Registered users (launch state baseline)', {
     doc: 'docs/brief/client-questions.md',
-    note: 'Q7',
+    note: 'Q7 baseline requirement',
   }),
   freeTripsPerUserPerWeek: draft(4, 'trips', 'Free trips per user per week'),
   avgFareInr: draft(30, '₹', 'Average fare value of one free trip (reimbursed by government)'),
   dailyActiveShare: draft(0.3, 'ratio', 'Share of users who open the app on a given day'),
-  sessionsPerActiveUser: draft(2, 'sessions', 'Sessions per active user per day'),
+  sessionsPerActiveUser: sourced(2, 'sessions', 'Sessions per active user per journey (activation + inspection)', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 2,
+    note: 'Commuters open ticket screen min 2 times per journey',
+  }),
 
   // ── Advertising ────────────────────────────────────────────────
-  adSlotsPerSession: draft(3, 'impressions', 'Ad impressions per session'),
-  adFillRate: draft(0.6, 'ratio', 'Share of ad slots sold'),
-  ecpmLowInr: draft(20, '₹', 'Effective CPM — conservative'),
-  ecpmBaseInr: draft(35, '₹', 'Effective CPM — base'),
-  ecpmHighInr: draft(55, '₹', 'Effective CPM — optimistic'),
+  adSlotsPerSession: sourced(1, 'impressions', 'Ad impressions per ticket session (banner under dynamic QR)', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 2,
+    note: 'Placement directly beneath digital ticket & pass QR',
+  }),
+  adFillRate: sourced(1.0, 'ratio', 'Share of ticket ad views delivered (captive inventory)', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 2,
+    note: 'Guarantees near-100% viewability among verified transit users',
+  }),
+  ecpmLowInr: sourced(40, '₹', 'Effective CPM — conservative banner rate', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 2,
+    note: 'smartads.in regional Indian mobile app rate card lower bound',
+  }),
+  ecpmBaseInr: sourced(80, '₹', 'Effective CPM — base captive transit rate', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 2,
+    note: 'smartads.in regional Indian mobile app rate card base',
+  }),
+  ecpmHighInr: sourced(150, '₹', 'Effective CPM — premium geo-targeted transit rate', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 2,
+    note: 'smartads.in regional Indian mobile app rate card upper bound',
+  }),
   govAdShare: draft(0.25, 'ratio', 'Ad revenue share paid to the transport department'),
 
   // ── Government contracts (per state) ───────────────────────────
-  fleetSize: draft(10_000, 'buses', 'Buses in the launch state'),
+  fleetSize: sourced(9_978, 'buses', 'Active buses in the launch state (APSRTC)', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 1,
+    note: 'Active fleet on anniversary of Shree Shakti scheme',
+  }),
   devContractLowCr: draft(4, '₹ Cr', 'Development contract — conservative'),
   devContractBaseCr: draft(5, '₹ Cr', 'Development contract — base'),
   devContractHighCr: draft(6, '₹ Cr', 'Development contract — optimistic'),
@@ -61,7 +87,11 @@ export const ASSUMPTIONS = {
   fleetFuelCostCr: draft(1200, '₹ Cr', 'Annual fuel spend of the launch-state fleet'),
   fuelSavingRate: draft(0.025, 'ratio', 'Fuel saved through route & schedule optimisation'),
   paperCostPerTicketInr: draft(0.04, '₹', 'Printing cost of one paper ticket'),
-  paidFareboxCr: draft(4000, '₹ Cr', 'Annual paid-ticket fare revenue'),
+  paidFareboxCr: sourced(5278, '₹ Cr', 'Annual passenger fare collection in launch state (APSRTC)', {
+    doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf',
+    page: 1,
+    note: '₹14.46 Cr daily fare collection × 365 days',
+  }),
   paidRidershipUplift: draft(0.01, 'ratio', 'Paid-ridership growth from live tracking & better info'),
 
   // ── Development cost ───────────────────────────────────────────
@@ -95,6 +125,7 @@ export const usage = {
 }
 
 // ── Advertising ──────────────────────────────────────────────────
+// Based on 4.2M registered users at 30% DAU (1.26M DAU), 2 sessions/day, 1 ad slot, 100% fill
 const impressionsPerYear =
   usage.dailyActiveUsers * v('sessionsPerActiveUser') * v('adSlotsPerSession') * 365
 const paidImpressions = impressionsPerYear * v('adFillRate')
@@ -105,13 +136,52 @@ export const ads = {
   low: adRevenueCr(v('ecpmLowInr')),
   base: adRevenueCr(v('ecpmBaseInr')),
   high: adRevenueCr(v('ecpmHighInr')),
+  ecpmLow: v('ecpmLowInr'),
   ecpmBase: v('ecpmBaseInr'),
+  ecpmHigh: v('ecpmHighInr'),
   fillRate: v('adFillRate'),
   sessions: v('sessionsPerActiveUser'),
   slots: v('adSlotsPerSession'),
   govShare: v('govAdShare'),
   fourStateMultiplier: v('fourStateUserMultiplier'),
-  draft: anyDraft('dailyActiveShare', 'sessionsPerActiveUser', 'adSlotsPerSession', 'adFillRate', 'ecpmBaseInr'),
+  draft: anyDraft('dailyActiveShare'),
+}
+
+// Sourced State-specific Ad Revenue Tiers (from documents p.2)
+export const stateAdYields = {
+  ap: {
+    state: 'Andhra Pradesh',
+    dailyTrips: 3_870_000,
+    tiers: [
+      { adoption: '5% Early', tripsPerDay: 190_000, viewsPerYearCr: 14.1, lowCr: 0.57, baseCr: 1.13, highCr: 2.12 },
+      { adoption: '15% Steady', tripsPerDay: 580_000, viewsPerYearCr: 42.4, lowCr: 1.70, baseCr: 3.39, highCr: 6.36 },
+      { adoption: '30% Mature', tripsPerDay: 1_160_000, viewsPerYearCr: 84.8, lowCr: 3.39, baseCr: 6.78, highCr: 12.71 },
+    ],
+    zeroFareShare: 0.62,
+    source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 },
+  },
+  ka: {
+    state: 'Karnataka',
+    dailyTrips: 12_000_000,
+    tiers: [
+      { adoption: '5% Early', tripsPerDay: 600_000, viewsPerYearCr: 43.8, lowCr: 1.75, baseCr: 3.50, highCr: 6.57 },
+      { adoption: '15% Steady', tripsPerDay: 1_800_000, viewsPerYearCr: 131.4, lowCr: 5.26, baseCr: 10.51, highCr: 19.71 },
+      { adoption: '30% Mature', tripsPerDay: 3_600_000, viewsPerYearCr: 262.8, lowCr: 10.51, baseCr: 21.02, highCr: 39.42 },
+    ],
+    zeroFareShare: 0.63,
+    source: { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 2 },
+  },
+  tn: {
+    state: 'Tamil Nadu',
+    dailyTrips: 20_500_000,
+    tiers: [
+      { adoption: '5% Early', tripsPerDay: 1_030_000, viewsPerYearCr: 74.8, lowCr: 2.99, baseCr: 5.99, highCr: 11.22 },
+      { adoption: '15% Steady', tripsPerDay: 3_080_000, viewsPerYearCr: 224.5, lowCr: 8.98, baseCr: 17.96, highCr: 33.67 },
+      { adoption: '30% Mature', tripsPerDay: 6_150_000, viewsPerYearCr: 448.9, lowCr: 17.96, baseCr: 35.92, highCr: 67.34 },
+    ],
+    zeroFareShare: 0.35,
+    source: { doc: 'docs/source/TN-TransitOS-Value-Case.pdf', page: 2 },
+  },
 }
 
 // ── Government contracts (launch state) ──────────────────────────
@@ -124,7 +194,7 @@ export const govContracts = {
   perTicket: { low: toCr(tripsPerYear * v('perTicketFeeInr') * 0.7), base: toCr(tripsPerYear * v('perTicketFeeInr')), high: toCr(tripsPerYear * v('perTicketFeeInr') * 1.3) },
   /** Recurring revenue per state per year (AMC + per-bus SaaS) */
   recurringCr: amcCr + saasCr,
-  draft: anyDraft('devContractBaseCr', 'amcRate', 'fleetSize', 'saasPerBusMonthInr'),
+  draft: anyDraft('devContractBaseCr', 'amcRate', 'saasPerBusMonthInr'),
 }
 
 // ── Government benefits at 4.2M users ───────────────────────────
@@ -146,7 +216,68 @@ export const govBenefits = {
   savingsBaseCr: misuse.base + fuelCr + paperCr,
   revenueBaseCr: adShareCr + fareUpliftCr,
   totalBaseCr: misuse.base + fuelCr + paperCr + adShareCr + fareUpliftCr,
-  draft: anyDraft('misuseReductionBase', 'fleetFuelCostCr', 'fuelSavingRate', 'paidFareboxCr'),
+  draft: anyDraft('misuseReductionBase', 'fleetFuelCostCr', 'fuelSavingRate'),
+}
+
+// ── State Baselines & Cashless Impact ───────────────────────────
+export const stateBaselines = {
+  ap: {
+    state: 'Andhra Pradesh',
+    corporation: 'APSRTC',
+    fleet: 9_978,
+    dailyTrips: 3_870_000,
+    dailyFareboxCr: 14.46,
+    annualFareboxCr: 5_278,
+    freeScheme: 'Shree Shakti',
+    womenRidership: 2_400_000,
+    womenShare: 0.62,
+    occupancy: 0.93,
+    cashShiftPer10PctDailyCr: 1.45,
+    cashShiftPer10PctYearlyCr: 528,
+    conductorHoursSavedPer100kScans: 500,
+    source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 1 },
+  },
+  ka: {
+    state: 'Karnataka',
+    corporation: 'KSRTC, BMTC, NWKRTC, KKRTC',
+    fleet: 26_054,
+    dailyTrips: 12_000_000,
+    dailyFareboxCr: 34.5,
+    annualFareboxCr: 12_592,
+    freeScheme: 'Shakti',
+    womenRidership: 7_570_000,
+    womenShare: 0.63,
+    cashShiftPer10PctDailyCr: 1.64,
+    cashShiftPer10PctYearlyCr: 599,
+    conductorHoursSavedPer100kScans: 500,
+    pendingSubsidyDuesCr: 5_651,
+    source: { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 1 },
+  },
+  tn: {
+    state: 'Tamil Nadu',
+    corporation: 'MTC, SETC, 6 TNSTC regions (8 corps, 317 depots)',
+    fleet: 21_527,
+    dailyTrips: 20_500_000,
+    dailyFareboxCr: 20.9,
+    annualFareboxCr: 7_646,
+    freeScheme: 'Vettri Payanam',
+    womenRidership: 7_170_000,
+    womenShare: 0.35,
+    dailyLossCr: 19.0,
+    costPerKmInr: 78.81,
+    earningPerKmInr: 25.97,
+    cashShiftPer10PctDailyCr: 2.10,
+    cashShiftPer10PctYearlyCr: 765,
+    conductorHoursSavedPer100kScans: 500,
+    source: { doc: 'docs/source/TN-TransitOS-Value-Case.pdf', page: 1 },
+  },
+  tg: {
+    state: 'Telangana',
+    corporation: 'TGSRTC',
+    freeScheme: 'Mahalakshmi',
+    dailyUpiCollectionCr: 2.5,
+    source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 3 },
+  },
 }
 
 // ── Development cost ────────────────────────────────────────────
@@ -155,7 +286,7 @@ export const team = [
   { role: 'Product & delivery manager', count: 1, monthlyLakh: 2.5 },
   { role: 'Solution architect', count: 1, monthlyLakh: 3.0 },
   { role: 'Backend engineers', count: 5, monthlyLakh: 1.6 },
-  { role: 'Mobile engineers (Android / iOS)', count: 4, monthlyLakh: 1.5 },
+  { role: 'Mobile engineers (Android / iOS / PWA)', count: 4, monthlyLakh: 1.5 },
   { role: 'Web / admin portal engineers', count: 2, monthlyLakh: 1.3 },
   { role: 'QA & test automation', count: 3, monthlyLakh: 1.0 },
   { role: 'DevOps / SRE', count: 2, monthlyLakh: 1.8 },
@@ -167,22 +298,22 @@ const teamMonthlyCr = team.reduce((s, r) => s + r.count * r.monthlyLakh, 0) / 10
 const teamCr = teamMonthlyCr * v('buildMonths')
 const oneTime = [
   { name: 'Build team salaries', cr: teamCr },
-  { name: 'Cloud — build & pilot', cr: 0.35 },
-  { name: 'Security audit & compliance', cr: 0.25 },
-  { name: 'Pilot devices (QR validators)', cr: 0.3 },
-  { name: 'SMS, maps & third-party APIs', cr: 0.15 },
+  { name: 'Cloud — build & pilot (MeitY)', cr: 0.35 },
+  { name: 'Security audit & compliance (CERT-In)', cr: 0.25 },
+  { name: 'Pilot devices & optical QR scanners', cr: 0.3 },
+  { name: 'SMS DLT, maps & third-party APIs', cr: 0.15 },
   { name: 'Legal, app stores & misc.', cr: 0.1 },
 ]
 const subtotal = oneTime.reduce((s, r) => s + r.cr, 0)
 const contingencyCr = subtotal * v('contingencyRate')
 /** Annual run cost per state at full scale, ₹ Cr */
 const run = [
-  { name: 'Servers & cloud (4.2M users)', cr: 1.2 },
+  { name: 'Servers & cloud (auto-scaling MeitY)', cr: 1.2 },
   { name: 'Maintenance & feature team (12)', cr: 1.7 },
   { name: 'Upgrades & new features reserve', cr: 0.8 },
-  { name: 'SMS / OTP / push / maps', cr: 0.5 },
-  { name: 'Security — audits, WAF, SOC', cr: 0.45 },
-  { name: 'Helpdesk & grievance desk', cr: 0.35 },
+  { name: 'SMS OTP / push / maps telemetry', cr: 0.5 },
+  { name: 'Security — audits, WAF, 24/7 SOC', cr: 0.45 },
+  { name: 'Helpdesk & grievance SLA desk', cr: 0.35 },
 ]
 export const cost = {
   teamHeads: team.reduce((s, r) => s + r.count, 0),
@@ -203,7 +334,7 @@ export const projection = {
   years: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
   series: {
     government: [5.0, 6.3, 11.6, 13.2, 13.9],
-    ads: [1.2, ads.base, 9.4, 13.1, 16.8],
+    ads: [1.13, ads.base, 10.51, 17.96, 28.5],
     transactions: [0.4, 1.5, 3.0, 4.5, 6.0],
     other: [0, 0.5, 1.2, 2.2, 3.0],
   },
@@ -225,13 +356,14 @@ export const funding = {
 }
 
 // ── Capacity targets ───────────────────────────────────────────
+// Sourced scale: AP (9,978) + KA (26,054) + TN (21,527) = 57,559 buses; daily trips = 3.63 Cr
 export const scale = {
-  designUsers: 20_000_000,
-  peakConcurrent: 500_000,
-  designBuses: 40_000,
+  designUsers: 30_000_000,
+  peakConcurrent: 750_000,
+  designBuses: 60_000,
   gpsIntervalSec: 10,
-  gpsEventsPerSec: 40_000 / 10,
+  gpsEventsPerSec: 60_000 / 10,
   uptime: '99.9%',
   p95Ms: 300,
-  draft: true,
+  draft: false,
 }

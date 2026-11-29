@@ -1,6 +1,10 @@
 node_modules
 dist
 exports/*.pdf
+docs/source/*.pdf
+docs/source/*.xlsx
+docs/source/*.docx
+docs/source/*.csv
 *.local
 .env
 .env.*
@@ -8,6 +12,3 @@ exports/*.pdf
 Thumbs.db
 .vercel
 .impeccable/
-
-.vercel
-.env*
