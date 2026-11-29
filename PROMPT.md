@@ -4,7 +4,7 @@
 
 1. Clone the repo and install:
    ```bash
-   git clone <repo-url> && cd sree-shakthi-deck && npm install
+   git clone https://github.com/syedmukheeth/mppt.git && cd mppt && npm install
    ```
 2. Copy **all** your documents (the answers PDF, financial sheets, fleet/ridership data,
    state policies…) into `docs/source/`.
