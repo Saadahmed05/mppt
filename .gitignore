@@ -8,3 +8,6 @@ exports/*.pdf
 Thumbs.db
 .vercel
 .impeccable/
+
+.vercel
+.env*
