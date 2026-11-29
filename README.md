@@ -34,7 +34,9 @@ Requires Node 22.12+ (Vite 8). PDF export uses your installed Chrome or Edge.
 **D** toggle DRAFT marks · `#12` deep-links to slide 12 · `?print` print layout.
 
 ## Deploy
-Static site — any host works. Vercel: `npx vercel` (framework: Vite, output `dist`).
+Live: **https://mppt-six.vercel.app** (add `?review` to show DRAFT marks).
+Vercel project `mppt` is connected to this repo — every push to `main` deploys to
+production automatically; other branches get preview URLs.
 
 ## Project map
 | Path | Purpose |
