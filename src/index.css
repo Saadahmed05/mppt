@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — single source of truth.
+   Canvas is a fixed 1920x1080 stage, so sizes are in px on purpose.
+   See .claude/skills/deck-design-system/SKILL.md before changing.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0a0c10;
+  --color-ink-2: #11141a;
+  --color-ink-3: #181c24;
+  --color-line: rgb(238 234 226 / 0.1);
+  --color-line-strong: rgb(238 234 226 / 0.18);
+  --color-paper: #eeeae2;
+  --color-mute: #a3a097;
+  --color-faint: #6b6962;
+
+  --color-marigold: #f4a93b;
+  --color-teal: #3cc8b4;
+  --color-sky: #7aa7ff;
+  --color-rose: #ec7a93;
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --text-mega: 220px;
+  --text-mega--line-height: 0.9;
+  --text-display: 132px;
+  --text-display--line-height: 0.95;
+  --text-h1: 84px;
+  --text-h1--line-height: 1;
+  --text-h2: 60px;
+  --text-h2--line-height: 1.04;
+  --text-h3: 38px;
+  --text-h3--line-height: 1.12;
+  --text-lead: 32px;
+  --text-lead--line-height: 1.35;
+  --text-body: 26px;
+  --text-body--line-height: 1.4;
+  --text-small: 22px;
+  --text-small--line-height: 1.4;
+  --text-label: 17px;
+  --text-label--line-height: 1.2;
+
+  --radius-card: 28px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: #050608;
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+    overflow: hidden;
+  }
+  ::selection {
+    background: rgb(244 169 59 / 0.35);
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .card {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.012));
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .glow-marigold {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(244 169 59 / 0.16), transparent 70%);
+  }
+  .glow-teal {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(60 200 180 / 0.12), transparent 70%);
+  }
+}
+
+/* Print / PDF export: one 1920x1080 slide per page */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: var(--color-ink);
+    overflow: visible;
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
