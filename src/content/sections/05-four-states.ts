@@ -10,6 +10,7 @@ const stateSources: Record<StateKey, SlideSpec['sources']> = {
   tg: [SRC.tgAbout, SRC.tgScheme, SRC.tgCity],
   ka: [SRC.kaShakti, SRC.kaValueCase, SRC.kaBmtc],
   tn: [SRC.tnValueCase, SRC.tnMtc, SRC.tnBudget],
+
 }
 
 const headlines: Record<StateKey, string> = {
@@ -21,7 +22,7 @@ const headlines: Record<StateKey, string> = {
 
 const intros: Record<StateKey, string> = {
   ap: 'One corporation, no metro-class city market. The case rests on verified Stree Shakti claims, faster boarding and passes — not advertising.',
-  tg: 'Reuses the Telugu interface built for AP. Hyderabad’s ~26 lakh daily city trips carry most of the advertising value.',
+  tg: 'Reuses the Telugu interface built for AP. Hyderabad’s ~26 lakh daily city trips (reported) carry most of the advertising value.',
   ka: 'Bengaluru (BMTC) is the most valuable bus audience in the four states; ₹5,651 Cr of Shakti dues show the need for auditable claims.',
   tn: 'Free travel is limited to town buses, so eligibility logic differs. MTC already sells digital passes through Chennai One.',
 }
@@ -148,7 +149,7 @@ const q05: Section = {
         }
       }),
       footnote: 'Official = government/corporation publication. Reported = minister or corporation figure in the press, or the team’s state value cases. Derived = computed from reported figures.',
-      notes: `Sources by state. AP: APSRTC At a Glance (May 2026) for 43.32 lakh passengers a day; 9,978 buses from the Stree Shakti anniversary coverage (the 2025 APSRTC brochure says 11,449, so the fleet figure should be confirmed). TG: TGSRTC website (9,375 buses on 31-01-2026; the Minister cited 10,081 in 2026) and 62.34 lakh passengers a day (Minister, Assembly). KA: four RTCs, 26,054 buses and 1.2 Cr trips from the team’s value case; Shakti cost from the Minister’s reply in the Council. TN: 21,527 buses and 2.05 Cr trips from the team’s value case. Figures from different months are not perfectly comparable.`,
+      notes: `Sources by state. AP: APSRTC At a Glance (May 2026): 43.32 lakh passengers a day and 10,689 buses held (8,011 own + 2,678 hired). TG: TGSRTC website (Oct 2026): 10,221 buses and 61.14 lakh passengers a day. KA: four RTCs, 26,054 buses and 1.2 Cr trips from the team’s value case; Shakti cost from the Minister’s reply in the Council. TN: 21,527 buses and 2.05 Cr trips from the team’s value case. Figures from different months are not perfectly comparable.`,
     },
     stateSlide('ap'),
     stateSlide('tg'),

@@ -89,9 +89,9 @@ const opening: Section = {
         draft: false,
         source: SRC.kaShakti,
       },
-      statement: 'Free travel is now the *largest line in bus finances* — and claims still rest largely on paper tickets and estimates.',
+      statement: 'Free travel is now *one of the largest lines in bus finances* — and much of it is still claimed from paper tickets and counts.',
       support: `AP spent ₹3,095 Cr on Stree Shakti in its first year; Karnataka’s RTCs still await ₹5,651 Cr of Shakti reimbursement. Ticket queues, cash handling and unverified counts cost everyone time and money.`,
-      notes: `The total adds the best available annual figure for each scheme: AP Stree Shakti ₹3,095 Cr (first-year spend, AP government release, Aug 2026); Telangana Mahalakshmi ₹4,305 Cr (2025-26 allocation, reported); Karnataka Shakti ₹6,676 Cr (derived: ₹20,956 Cr over June 2023 to July 2026, from the Minister’s reply in the Council, annualised); Tamil Nadu ₹3,600 Cr (2025-26 allocation, reported). Tamil Nadu’s expanded Vettri Payanam is estimated at about ₹6,000 Cr a year, which would raise the total. These are fiscal costs to the states, not losses to the RTCs, as long as reimbursement is paid in full and on time. Karnataka’s pending dues show it often is not.`,
+      notes: `The total adds the best available annual figure for each scheme: AP Stree Shakti ₹3,095 Cr (first-year spend, AP government release, Aug 2026); Telangana Mahalakshmi ₹4,305 Cr (2025-26 allocation, reported); Karnataka Shakti ₹6,676 Cr (derived: ₹20,956 Cr over June 2023 to July 2026, from the Minister’s reply in the Council, annualised); Tamil Nadu ₹3,600 Cr (2025-26 allocation, reported). Tamil Nadu’s expanded Vettri Payanam is estimated at about ₹6,000 Cr a year, which would raise the total. In Karnataka the Shakti reimbursement (about ₹18 Cr a day) is larger than paid fares (about ₹16.4 Cr a day, team value case); in AP and TN it is smaller than fare revenue, hence “one of the largest”. These are fiscal costs to the states, not losses to the RTCs, as long as reimbursement is paid in full and on time. Karnataka’s pending dues show it often is not.`,
     },
     {
       kind: 'agenda',

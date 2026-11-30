@@ -26,7 +26,7 @@ export const SRC = {
   apLaunch: { doc: 'https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-cm-launches-stree-shakti-statewide-free-bus-travel-scheme-for-women-1897697', label: 'Deccan Chronicle, Aug 2025' },
   apPassTariff: { doc: 'https://apsrtc.ap.gov.in/PDFDOCS/BUS%20PASSES%20ELIGIBILITY%20CRITERIA2024.pdf', label: 'APSRTC bus pass tariff (rates of 14.04.2022)' },
   apValueCase: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', label: 'AP value case (team), Oct 2026' },
-  tgAbout: { doc: 'https://tgsrtc.telangana.gov.in/about-the-corporation', label: 'TGSRTC, as on 31-01-2026' },
+  tgAbout: { doc: 'https://tgsrtc.telangana.gov.in/about-the-corporation', label: 'TGSRTC website, Oct 2026' },
   tgBudget: { doc: 'https://hyderabadnewshunt.com/ponnam-prabhakar-rtc-budget-assembly-telangana/', label: 'TG Transport Minister, Assembly 2026' },
   tgCity: { doc: 'https://telanganatoday.com/commuters-request-for-increase-in-rtc-buses-in-hyderabad', label: 'Telangana Today, 2026' },
   tgWomen: { doc: 'https://www.newsonair.gov.in/tgsrtc-announces-mahalakshmi-free-bus-travel-scheme-saved-travel-costs-of-women-across-state/', label: 'All India Radio, Mar 2026' },
@@ -39,7 +39,8 @@ export const SRC = {
   kaPass: { doc: 'https://thesouthfirst.com/karnataka/karnataka-a-day-after-fare-hike-bmtc-bus-pass-rates-raised-by-up-to-25-bjp-stages-protest-at-majestic/', label: 'The South First, Jan 2025 (BMTC passes)' },
   kaDigital: { doc: 'https://egov.eletsonline.com/2025/03/bmtcs-vision-for-digital-and-sustainable-public-transport/', label: 'eGov magazine, Mar 2025 (BMTC)' },
   tnValueCase: { doc: 'docs/source/TN-TransitOS-Value-Case.pdf', label: 'TN value case (team), Nov 2026' },
-  tnMtc: { doc: 'https://www.dtnext.in/news/chennai/mtc-fleet-gets-younger-but-611-buses-are-past-retirement', label: 'DT Next (MTC fleet & ridership)' },
+  tnMtc: { doc: 'https://www.dtnext.in/news/chennai/61-live-near-public-transport-in-chennai-but-only-36-have-access-to-frequent-bus-services-mtc-study', label: 'DT Next, Jun 2026 (MTC study)' },
+  tnMtcFleet: { doc: 'https://www.dtnext.in/news/chennai/mtc-fleet-gets-younger-but-611-buses-are-past-retirement', label: 'DT Next, Oct 2026 (MTC fleet)' },
   tnBudget: { doc: 'https://www.impriindia.com/insights/policy-update/free-bus-service-schemes-for-women-in-india-a-gendered-approach-to-public-transport-and-economic-inclusion/', label: 'IMPRI (TN 2025-26 allocation)' },
   tnVettri: { doc: 'https://thesouthfirst.com/tamilnadu/vettri-payanam-cm-vijay-turns-bus-conductor-as-free-travel-for-women-expands-in-tn/', label: 'The South First, Oct 2026' },
   tnPass: { doc: 'https://www.theweek.in/wire-updates/national/2025/11/28/mds34-tn-chennai-digital-bus-pass.html', label: 'PTI via The Week, Nov 2025 (MTC passes)' },
@@ -135,6 +136,9 @@ export const ASSUMPTIONS = {
   offPeakDiscountInr: assume(2, '₹/trip', 'Off-peak digital incentive per paid trip (scenario)'),
   peakElasticity: assume(0.03, 'ratio', 'Paid peak trips lost to the differential (≈ −0.3 elasticity × ~10% rise)'),
   fareDaysPerYear: assume(300, 'days', 'Working days used for peak scenarios'),
+
+  // Hardware outside the contract (RTC cost if existing ticket machines cannot scan QR) — disclosed, NOT in totals
+  validatorInr: assume(10_000, '₹/bus', 'One handheld QR validator per bus, if existing ticket machines cannot scan QR'),
 } satisfies Record<string, Assumption>
 
 /** Scenario-dependent assumptions (all `assumption` basis — require approval). */
@@ -209,21 +213,21 @@ export const STATES: Record<StateKey, StateData> = {
     name: 'Andhra Pradesh',
     corporations: 'APSRTC',
     corpCount: 1,
-    fleet: fact(9_978, 'buses', 'APSRTC fleet (Aug 2026; 11,449 in 2025 brochure)', 'reported', SRC.apAnniv),
+    fleet: fact(10_689, 'buses', 'APSRTC buses held on 31-05-2026 (8,011 own + 2,678 hired)', 'official', SRC.apGlance),
     dailyTrips: fact(4_332_000, 'trips/day', 'APSRTC passengers per day', 'official', SRC.apGlance),
     metroCity: null,
     metroTrips: fact(0, 'trips/day', 'No metro-class city bus market', 'derived', SRC.apGlance),
     tier2Share: assume(0.2, 'ratio', 'Share of non-metro trips on tier-2 city services (Visakhapatnam, Vijayawada…)'),
     tier2Cities: 'Visakhapatnam, Vijayawada, Guntur, Tirupati, Kurnool, Nellore',
-    zeroFareTrips: fact(2_400_000, 'trips/day', 'Stree Shakti free trips per day', 'official', SRC.apAnniv),
+    zeroFareTrips: fact(2_400_000, 'trips/day', 'Stree Shakti free rides per day (AP Govt, Aug 2026)', 'reported', SRC.apAnniv),
     scheme: 'Stree Shakti',
     schemeSince: '15 Aug 2025',
-    schemeAnnualCr: fact(3_095, '₹ Cr/yr', 'Stree Shakti spend in first year (₹8.53 Cr/day)', 'reported', SRC.apAnniv),
+    schemeAnnualCr: fact(3_095, '₹ Cr/yr', 'Stree Shakti spend in its first year, to Aug 2026 (₹8.53 Cr/day)', 'reported', SRC.apAnniv),
     schemeNotes: [
       'Launch estimate: ₹1,942 Cr a year (₹162 Cr/month) — Deccan Chronicle, Aug 2025',
       'First-year spend reported: ₹3,095 Cr; ₹8.53 Cr/day; 87 crore free journeys',
       'Reimbursement to APSRTC: ₹160 Cr/month; ₹2,160 Cr released up to Aug 2026',
-      'Runs on 7,631 buses (76% of fleet)',
+      'Runs on 7,631 buses (reported as 76% of fleet; 71% of the 10,689 buses APSRTC held in May 2026)',
     ],
     refMonthlyPassInr: fact(1_010, '₹/month', 'Vijayawada/Visakhapatnam city ordinary monthly pass (2022 tariff)', 'official', SRC.apPassTariff),
     digitalToday: 'UPI accepted on tickets; APSRTC app for reservations, e-wallet, city tracking',
@@ -234,8 +238,8 @@ export const STATES: Record<StateKey, StateData> = {
     name: 'Telangana',
     corporations: 'TGSRTC',
     corpCount: 1,
-    fleet: fact(9_375, 'buses', 'TGSRTC buses as on 31-01-2026 (10,081 per Minister, 2026)', 'official', SRC.tgAbout),
-    dailyTrips: fact(6_234_000, 'trips/day', 'TGSRTC passengers per day (statewide)', 'reported', SRC.tgBudget),
+    fleet: fact(10_221, 'buses', 'TGSRTC buses as on 31-10-2026 (6,633 own + 3,588 hired)', 'official', SRC.tgAbout),
+    dailyTrips: fact(6_114_000, 'trips/day', 'TGSRTC passengers per day, up to Oct 2026', 'official', SRC.tgAbout),
     metroCity: 'Hyderabad',
     metroTrips: fact(2_600_000, 'trips/day', 'Hyderabad city bus passengers per day (~3,000 buses)', 'reported', SRC.tgCity),
     tier2Share: assume(0.15, 'ratio', 'Share of non-metro trips on tier-2 city services (Warangal, Karimnagar…)'),
@@ -287,7 +291,7 @@ export const STATES: Record<StateKey, StateData> = {
     fleet: fact(21_527, 'buses', 'Fleet of 8 corporations, Jun 2026 (team value case)', 'reported', SRC.tnValueCase),
     dailyTrips: fact(20_500_000, 'trips/day', 'Passengers per day 2025-26 (team value case)', 'reported', SRC.tnValueCase),
     metroCity: 'Chennai',
-    metroTrips: fact(3_360_000, 'trips/day', 'MTC passengers per day (~4,130 buses)', 'reported', SRC.tnMtc),
+    metroTrips: fact(3_531_000, 'trips/day', 'MTC passengers per day (MTC study, Jun 2026; 4,153 buses Oct 2026)', 'reported', SRC.tnMtc),
     tier2Share: assume(0.25, 'ratio', 'Share of non-metro trips on tier-2 town services (Coimbatore, Madurai…)'),
     tier2Cities: 'Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli',
     zeroFareTrips: fact(7_170_000, 'trips/day', 'Free trips per day for women (team value case)', 'reported', SRC.tnValueCase),
@@ -834,3 +838,6 @@ export const headline = {
   operatorRevenue3yr: total(base.operator.revenue, 3),
   mauY5: base.mau[YEARS - 1],
 }
+
+/** RTC hardware not in any total: one QR validator per bus if existing ticket machines cannot scan QR (₹ Cr). */
+export const validatorCostCr = (k: StateKey) => toCr(STATES[k].fleet.value * ASSUMPTIONS.validatorInr.value)

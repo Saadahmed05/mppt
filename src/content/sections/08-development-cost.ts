@@ -1,6 +1,6 @@
 import type { Section } from '../types'
 import { cr, lakh, money } from '../format'
-import { SRC, YEARS, base, devContract as d, runCostY5, total } from '../model'
+import { SRC, STATES, STATE_KEYS, YEARS, base, devContract as d, runCostY5, total, validatorCostCr } from '../model'
 
 const L = d.lines
 const y = YEARS - 1
@@ -42,7 +42,7 @@ const q08: Section = {
         { value: cr(d.directCr, 2), label: 'direct cost before buffers', accent: 'teal', draft: true },
         { value: cr(d.recommendedCr, 2), label: 'recommended contract price', sub: `Minimum ${cr(d.minimumCr, 2)}`, accent: 'marigold', draft: true },
       ],
-      notes: `This slide is the operator’s cost; the price the department pays is on the contracts slide. Team rates are fully loaded monthly costs (salary, benefits, equipment, office): ₹1.0–3.0 lakh a month by role, team total ₹${(d.teamMonthlyCr * 100).toFixed(1)} lakh a month. They are planning estimates and should be checked against the developer's actual payroll. The v1 deck estimated ₹4.27 Cr with a 12% contingency and no warranty reserve or pilot team; the revised estimate adds the pilot/hypercare team, PMO and approvals work, depot training and a 12-month warranty reserve.`,
+      notes: `This slide is the operator’s cost; the price the department pays is on the contracts slide. Team rates are fully loaded monthly costs (salary, benefits, equipment, office): ₹1.0–3.0 lakh a month by role, team total ₹${(d.teamMonthlyCr * 100).toFixed(1)} lakh a month. They are planning estimates and should be checked against the developer's actual payroll. The v1 deck estimated ₹4.27 Cr with a 12% contingency and no warranty reserve or pilot team; the revised estimate adds the pilot/hypercare team, PMO and approvals work, depot training and a 12-month warranty reserve. Not included anywhere in the model: QR validator hardware for the whole fleet. If existing ticket machines cannot scan QR codes, one ₹10,000 handheld per bus would cost the RTCs ${STATE_KEYS.map((k) => `${STATES[k].name} ${cr(validatorCostCr(k))}`).join(', ')} (one-time). Check machine capability during the pilot before budgeting this.`,
     },
     {
       kind: 'table',

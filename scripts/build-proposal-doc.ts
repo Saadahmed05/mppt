@@ -40,6 +40,7 @@ import {
   team,
   tierAds,
   total,
+  validatorCostCr,
 } from '../src/content/model'
 
 const y = YEARS - 1
@@ -141,7 +142,7 @@ table(
     ['Product name', '“Sree Shakthi Smart Transit Platform”', 'Tied to one AP scheme; renamed “Transit” (slide 1)'],
     ['Development contract', '₹4–6 Cr (base ₹5 Cr), draft', `v1’s own build cost was ₹4.27 Cr, so ₹4 Cr was loss-making and ₹5 Cr left 17% for risk, warranty and margin. Revised: ${cr(d.minimumCr, 2)} minimum, ${cr(d.recommendedCr, 2)} recommended`],
     ['AMC', '18% of development contract a year, draft', 'Replaced by a cost-based fixed licence that includes maintenance (no double charge)'],
-    ['Per-bus SaaS', '₹200 per bus per month (~₹2.4 Cr/yr for 9,978 buses), draft', '**Removed completely**'],
+    ['Per-bus SaaS', '₹200 per bus per month (~₹2.4 Cr/yr on v1’s 9,978 buses), draft', '**Removed completely**'],
     ['Per-verified-ticket fee', '₹0.05 per zero-fare ticket, draft', 'Removed (usage-based charge on a welfare scheme)'],
     ['Advertising', '1 banner, 2 views per trip, **100% fill**, ₹40/80/150 CPM, flat across states', 'Fill rate of 100% is not credible; CPM now differs by metro / tier-2 / rural; revenue now uses official ridership'],
     ['25% ad share to department', '`govAdShare = 0.25`, draft', 'Preserved unchanged (see §5)'],
@@ -275,7 +276,7 @@ table(
     ['AP', 'First-year spend (Aug 2025–Aug 2026)', `${cr(apScheme.firstYearCr, 0)}; ₹${apScheme.perDayCr} Cr/day; ${apScheme.journeysYear1Cr} crore free journeys`, `reported (state release) — ${link(SRC.apAnniv)}`],
     ['AP', 'Released to APSRTC', `${cr(apScheme.reimbursedToAug2026Cr, 0)} to Aug 2026 at ${cr(apScheme.monthlyReimbursementCr, 0)}/month; scheme on ${inr(apScheme.schemeBuses)} buses (76%)`, `reported — ${link(SRC.ap100cr)}`],
     ['TG', 'Mahalakshmi allocation 2025-26', '₹4,305.49 Cr; ₹358.79 Cr/month (other reports ~₹250 Cr/month)', `reported — ${link(SRC.tgScheme)}`],
-    ['TG', 'Free trips per day', '35 lakh women', `reported — ${link(SRC.tgWomen)}`],
+    ['TG', 'Free travel per day', 'more than 35 lakh women', `reported — ${link(SRC.tgWomen)}`],
     ['KA', 'Shakti cost Jun 2023–31 Jul 2026', `₹${inr(kaScheme.totalCr)} Cr; ${kaScheme.journeysCr} crore free journeys`, `reported (Minister, Council) — ${link(SRC.kaShakti)}`],
     ['KA', 'Released / pending', `₹${inr(kaScheme.releasedCr)} Cr released; **₹${inr(kaScheme.pendingCr)} Cr pending** with RTCs`, `reported — ${link(SRC.kaShakti)}`],
     ['TN', 'Allocation', '₹3,050 Cr (2024-25) → ₹3,600 Cr (2025-26); interim 2026-27 ₹4,000 Cr', `reported — ${link(SRC.tnBudget)}`],
@@ -463,6 +464,7 @@ table(
     ['State helpdesk & account manager', `${cr(ASSUMPTIONS.stateSupportCr.value)} per state per year`],
   ],
 )
+w(`**RTC hardware not in the model.** If existing ticket machines cannot scan QR codes, one handheld validator per bus at ₹${inr(ASSUMPTIONS.validatorInr.value)} costs the RTCs (one-time): ${STATE_KEYS.map((k) => `${STATES[k].name} ${cr(validatorCostCr(k))}`).join('; ')}. This is excluded from every total because many current machines (APSRTC ETIMs, TGSRTC i-TIMS, BMTC devices) may be able to scan QR; the pilot must confirm it.`, '')
 w('**Running cost, Year 5, base (four states live):**')
 table(['Category', '₹ / year'], [...runCostY5.map((r) => [r.name, money(r.cr)]), ['**Total**', `**${cr(runCostY5.reduce((a, r) => a + r.cr, 0))}**`]])
 
@@ -739,7 +741,8 @@ w(
   '8. **Roll-out timing** — AP live Year 2; TG & KA Year 3; TN Year 4 (36 months).',
   '9. **Operating unit costs** — cloud ₹1.50, maps ₹0.30, SMS ₹0.10 per MAU per month; telemetry ₹40 per bus per month.',
   '10. **Time savings** — 20 s cash ticket vs 2 s QR (team value case), 6 s per zero-fare QR, 20 min per pass purchase — all to be measured in the pilot.',
-  '11. **AP fleet** — 9,978 (Aug 2026 coverage) vs 11,449 (2025 APSRTC brochure); confirm with APSRTC.',
+  '11. **AP fleet** — 10,689 buses held (APSRTC, 31-05-2026). The Stree Shakti coverage says 7,631 buses are 76% of the fleet, which implies about 10,040; confirm which buses carry the scheme.',
+  `12. **Validator hardware** — not in any total. If existing ticket machines cannot scan QR, one ₹10,000 handheld per bus costs the RTCs ${STATE_KEYS.map((k) => `${STATES[k].name} ${cr(validatorCostCr(k))}`).join(', ')}.`,
   '',
   '### 20.5 Data that could not be verified',
   '- Official 2026 monthly Mahalakshmi reimbursement (sources range ₹250–359 Cr/month).',
